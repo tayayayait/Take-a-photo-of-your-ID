@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand */
+    --primary: 217 91% 60%; /* #2563EB */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 224 76% 48%; /* #1D4ED8 */
+    --primary-active: 224 64% 40%; /* #1E40AF */
+
+    /* Semantic */
+    --success: 142 72% 29%; /* #16A34A */
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%; /* #F59E0B */
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%; /* #DC2626 */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Text */
+    --foreground: 222 47% 11%; /* #0F172A */
+    --muted-foreground: 215 16% 47%; /* #475569 */
+    --inverse-foreground: 0 0% 100%; /* #FFFFFF */
+
+    /* Surface */
+    --background: 0 0% 100%; /* #FFFFFF */
+    --surface-alt: 210 40% 98%; /* #F8FAFC */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Border */
+    --border: 214 32% 91%; /* #E2E8F0 */
+    --input: 214 32% 91%;
+    --ring: 213 94% 78%; /* #93C5FD focus ring */
+    --border-hover: 213 27% 84%; /* #CBD5E1 */
+
+    /* Overlay */
+    --overlay-scrim: 0 0% 0%; /* opacity 0.6 */
+
+    /* Camera (dark mode fixed) */
+    --camera-bg: 220 55% 9%; /* #0B1220 */
+    --camera-frame-idle: 0 0% 100%; /* with 80% opacity */
+    --camera-frame-ok: 142 71% 45%; /* #22C55E */
+    --camera-frame-bad: 0 84% 60%; /* #EF4444 */
+    --camera-glare-mask: 0 84% 60%; /* with 20% opacity */
+
+    /* Radius */
+    --radius: 14px;
+    --radius-xs: 6px;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-camera-frame: 12px;
+
+    /* Shadows */
+    --shadow-sm: 0px 1px 2px hsla(222, 47%, 11%, 0.08);
+    --shadow-md: 0px 6px 16px hsla(222, 47%, 11%, 0.12);
+    --shadow-focus-ring: 0px 0px 0px 2px hsl(213 94% 78%);
+
+    /* Z-index */
+    --z-base: 0;
+    --z-header: 10;
+    --z-overlay: 20;
+    --z-modal: 30;
+    --z-toast: 40;
+    --z-system: 50;
+
+    /* Spacing */
+    --space-0: 0px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+
+    /* Sidebar (kept for shadcn) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* Secondary / Accent / Muted */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 18%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 213 27% 84%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224 76% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', 'Roboto', 'Noto Sans KR', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
